@@ -1,0 +1,1003 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "inter", sans-serif;
+  scroll-behavior: smooth;
+}
+
+@keyframes moverVertical {
+  0% {
+    transform: translateY(0); /* Posição inicial */
+  }
+  50% {
+    transform: translateY(-30px); /* Move 20 pixels para cima */
+  }
+  100% {
+    transform: translateY(0); /* Volta para a posição inicial */
+  }
+}
+
+/* Animações de Scroll */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.scroll-animation {
+  opacity: 0;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animation.animate {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.scroll-animation.fade-in {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.scroll-animation.fade-in.animate {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+header {
+  background-color: var(--corsegundaria);
+  display: flex;
+  position: fixed;
+  width: 100%;
+  z-index: 99;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  width: 70%;
+  padding: 1.5%;
+  justify-self: center;
+  gap: 5%;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 1.3rem;
+}
+
+li {
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+li:hover {
+  color: #8867ff;
+  background-color: rgba(136, 103, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+header a {
+  transition: all 0.3s ease;
+}
+
+header a:hover li {
+  color: #8867ff;
+  background-color: rgba(136, 103, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+#joao {
+  color: white;
+  width: 30%;
+  padding: 0.9%;
+}
+
+body {
+  height: 650vh;
+  background-color: var(--fundo);
+}
+
+#apresentacao {
+  font-size: 60px;
+  padding: 150px;
+  color: white;
+  height: 270px;
+  margin-top: 13%;
+}
+
+#lucas {
+  color: #8867ff;
+}
+
+#desenvolvedor {
+  font-size: 30px;
+}
+
+#botao-projetos {
+  height: 50px;
+  width: 150px;
+  font-size: 27px;
+  background-color: #292c5f;
+  margin-left: 150px;
+  margin-top: 120px;
+  margin-right: 10px;
+  border-radius: 15px;
+  color: white;
+  border: none;
+  padding: 10px;
+  transition: 2s ease;
+}
+
+
+
+#botao-contato {
+  height: 50px;
+  width: 150px;
+  font-size: 27px;
+  background-color: #292c5f;
+  border-radius: 15px;
+  color: white;
+  border: none;
+  padding: 10px;
+}
+
+
+
+.darkmode {
+  background-color: rgb(77, 77, 77);
+  color: white;
+}
+
+main {
+  height: 90vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1;
+}
+
+.img-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#imagem {
+  height: 50%;
+  width: 45%;
+  border-radius: 50%;
+  background-color: gray;
+  margin-top: 13%;
+  background-image: url(6628.jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#imagem-eu {
+  width: 120%;
+  border-radius: 10%;
+  height: 120%;
+  margin-top: -10%;
+  animation-name: moverVertical; /* Nome da animação definida acima */
+  animation-duration: 4s;        /* Duração de um ciclo completo (4 segundos) */
+  animation-timing-function: ease-in-out; /* Torna o movimento suave (acelera e desacelera) */
+  animation-iteration-count: infinite;
+
+}
+
+
+
+
+#fundo-tudo {
+
+  height: 100%;
+  width: 100%;
+}
+
+#preto {
+  background-color: black;
+  height: 89vh;
+  width: 80%;
+  border-radius: 30px;
+  margin-left: 10%;
+  margin: 200px;
+}
+
+#preto h1 {
+  color: white;
+  font-size: 55px;
+  margin-left: 1%;
+  padding: 2%;
+}
+
+#jao {
+  color: white;
+  font-size: 35px;
+  margin-top: 50px;
+  margin-left: 50px;
+  margin-right: 50px;
+}
+
+
+#switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+#switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked+.slider {
+  background-color: #2196F3;
+}
+
+input:focus+.slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked+.slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+:root {
+  --corprincipal: #0015ff;
+  --corsegundaria: #2300bd;
+  --fundo: #0015ff;
+}
+
+.darkmode {
+  --fundo: rgb(2, 0, 20);
+  --corprincipal: rgb(2, 0, 20);
+  --corsegundaria: rgb(2, 0, 20) background-color: var(--fundo);
+}
+
+a {
+  text-decoration: none;
+}
+
+#habilidades {
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.habcima {
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+
+}
+
+.habbaixo {
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+
+}
+
+
+
+.types {
+  background-color: #6265ff;
+  height: 70%;
+  width: 60%;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.imgt {
+  height: 80px;
+  width: auto;
+  margin-right: 10%;
+
+}
+
+
+
+.habcima p {
+  font-size: 25px;
+}
+
+.habbaixo p {
+  font-size: 25px;
+}
+
+
+
+.img-pc {
+  margin-left: 8%;
+}
+
+.titulo-educacao {
+  font-size: 90px;
+  margin-left: -10%;
+  margin-bottom: 3%;
+}
+
+.titulo-redes {
+  font-size: 90px;
+  margin-left: 13%;
+ color: aliceblue;
+}
+
+.redes-primeira {
+  margin-top: 10%;
+}
+
+a{color: black;
+text-decoration: none;}
+
+.redes-ultima {
+  margin-bottom: 0%;
+}
+
+
+
+.img-projeto-russ {
+  height: 300px;
+  width: auto;
+
+}
+
+
+.educacao {
+  height: 50vh;
+  width: 100%;
+  margin-top: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 10%;
+}
+
+.types2 {
+  background-color: #6265ff;
+  height: 100%;
+  width: 40%;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 40px;
+
+}
+
+
+
+
+
+.types3 {
+  background-color: #6265ff;
+  height: 80vh;
+  width: 80%;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 40px;
+  text-align: right;
+  margin-left: 10%;
+
+}
+
+.redes {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5%;
+  justify-content: end;
+  transition: 1s;
+
+}
+
+#projetos {
+  height: 80vh;
+  margin-top: 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-left: 5%;
+
+}
+
+.pro {
+  height: 60%;
+}
+
+
+.im {
+  background-color: #2196F3;
+  height: 80%;
+  width: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+
+
+.form {
+  height: 90vh;
+  width: 100%;
+  display: flex;
+  background: linear-gradient(to bottom, #6265ff, #6265ff);
+}
+
+
+.form-container {
+  background-color: #6265ff;
+  padding: 40px;
+  border-radius: 30px;
+  width: 80%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-left: 30%;
+  margin-top: -15%;
+}
+
+.form-container h2 {
+  color: white;
+  font-size: 45px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  color: white;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 15px;
+  border-radius: 15px;
+  border: none;
+  font-size: 18px;
+  font-family: "inter", sans-serif;
+  background-color: white;
+  color: #2300bd;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 3px solid #8867ff;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-btn {
+  padding: 15px 30px;
+  background-color: #292c5f;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #8867ff;
+}
+
+
+@media screen and (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  #joao {
+    width: 100%;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 10px;
+  }
+
+  ul {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 3%;
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    padding-top: 100px;
+  }
+
+  #apresentacao {
+    font-size: 35px;
+    padding: 50px 20px;
+    margin-top: 0;
+    height: auto;
+    text-align: center;
+  }
+
+  #desenvolvedor {
+    font-size: 20px;
+  }
+
+  #botao-projetos,
+  #botao-contato {
+    margin: 20px auto;
+    display: block;
+    width: 140px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  #imagem {
+    width: 60%;
+    height: 300px;
+    margin-top: 20px;
+  }
+
+  #preto {
+    width: 95%;
+    margin: 100px auto 50px;
+    height: auto;
+    padding-bottom: 30px;
+  }
+
+  #preto h1 {
+    font-size: 35px;
+    padding: 20px;
+  }
+
+  #jao {
+    font-size: 22px;
+    margin: 30px 20px;
+  }
+
+
+  #habilidades {
+
+    height: 100vh;
+    width: 20%;
+
+  }
+
+  .educacao {
+    padding: 20px;
+  }
+
+  .educacao p,
+  .titulo-educacao {
+    font-size: 50px !important;
+    margin-left: 0 !important;
+    text-align: center;
+  }
+
+  .titulo-redes {
+    font-size: 50px !important;
+    margin-left: 0 !important;
+    text-align: center;
+    margin-bottom: 20px !important;
+  }
+
+  .types-habbaixo {
+    width: 100%;
+  }
+
+  .img-pc {
+    margin-left: 0;
+  }
+
+  .redes-primeira {
+    margin-top: 0 !important;
+  }
+
+  .redes-ultima {
+    margin-bottom: 15px !important;
+  }
+
+  .img-projeto {
+    margin-top: 0 !important;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .img-projeto-russ {
+    margin-top: 0 !important;
+    height: auto;
+    width: 100%;
+  }
+
+  .types2 {
+    width: 90%;
+    font-size: 25px;
+    padding: 20px;
+  }
+
+  .types3 {
+    width: 95%;
+    margin-left: 2.5%;
+    font-size: 25px;
+    padding: 20px;
+  }
+
+  .redes {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .redes p {
+    font-size: 18px;
+    word-break: break-word;
+  }
+
+  #projetos {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-left: 0;
+    padding: 20px;
+    height: auto;
+  }
+
+  .im {
+    width: 100%;
+    height: 300px;
+  }
+
+  .im img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 0 !important;
+  }
+
+  #form {
+    padding: 20px;
+    margin-top: 0;
+  }
+
+  .form-container {
+    width: 95%;
+    padding: 30px 20px;
+  }
+
+  .form-container h2 {
+    font-size: 30px;
+  }
+
+  .form-group label {
+    font-size: 18px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .submit-btn {
+    font-size: 18px;
+    padding: 12px 25px;
+  }
+
+  body {
+    height: auto;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+  header {
+    position: relative;
+  }
+
+  #joao {
+    font-size: 1.2rem;
+  }
+
+  ul {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  li {
+    padding: 5px;
+  }
+
+  #switch {
+    width: 50px;
+    height: 28px;
+    margin-top: 10px;
+  }
+
+  .slider:before {
+    height: 22px;
+    width: 22px;
+  }
+
+  input:checked+.slider:before {
+    transform: translateX(22px);
+  }
+
+  main {
+    padding-top: 20px;
+  }
+
+  #apresentacao {
+    font-size: 28px;
+    padding: 30px 15px;
+  }
+
+  #lucas {
+    font-size: 24px;
+  }
+
+  #desenvolvedor {
+    font-size: 18px;
+  }
+
+  #botao-projetos,
+  #botao-contato {
+    width: 120px;
+    height: 40px;
+    font-size: 16px;
+    margin: 15px auto;
+  }
+
+  #imagem {
+    width: 80%;
+    height: 250px;
+  }
+
+  #preto {
+    width: 98%;
+    margin: 50px auto 30px;
+    border-radius: 20px;
+  }
+
+  #preto h1 {
+    font-size: 28px;
+    padding: 15px;
+  }
+
+  #jao {
+    font-size: 18px;
+    margin: 20px 15px;
+    line-height: 1.5;
+  }
+
+  .habilidades {
+    padding: 10px;
+  }
+
+  .habcima p,
+  .habbaixo p {
+    font-size: 16px;
+  }
+
+  .imgt {
+    height: 50px;
+    margin-right: 5%;
+  }
+
+  .educacao p,
+  .titulo-educacao {
+    font-size: 35px !important;
+    margin-bottom: 20px !important;
+    margin-left: 0 !important;
+  }
+
+  .titulo-redes {
+    font-size: 35px !important;
+    margin-left: 0 !important;
+    text-align: center;
+    margin-bottom: 20px !important;
+  }
+
+  .types-habbaixo {
+    width: 100%;
+  }
+
+  .img-pc {
+    margin-left: 0;
+  }
+
+  .redes-primeira {
+    margin-top: 0 !important;
+  }
+
+  .redes-ultima {
+    margin-bottom: 15px !important;
+  }
+
+  .img-projeto {
+    margin-top: 0 !important;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .img-projeto-russ {
+    margin-top: 0 !important;
+    height: auto;
+    width: 100%;
+  }
+
+  .types2 {
+    width: 95%;
+    font-size: 18px;
+    padding: 15px;
+  }
+
+  .types3 {
+    width: 98%;
+    margin-left: 1%;
+    font-size: 18px;
+    padding: 15px;
+    height: auto;
+    min-height: 50vh;
+  }
+
+  .redes {
+    margin-bottom: 15px !important;
+  }
+
+  .redes p {
+    font-size: 14px;
+  }
+
+  .projetos {
+    padding: 10px;
+    gap: 20px;
+  }
+
+  .img-projeto {
+    margin-top: -40%;
+  }
+
+
+  .im {
+    height: 250px;
+  }
+
+  .form-container {
+    width: 98%;
+    padding: 20px 15px;
+    gap: 20px;
+  }
+
+  .form-container h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    font-size: 16px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+  }
+
+  .submit-btn {
+    font-size: 16px;
+    padding: 10px 20px;
+    width: 100%;
+  }
+}
+
+/* Telas muito pequenas */
+@media screen and (max-width: 320px) {
+  #apresentacao {
+    font-size: 22px;
+  }
+
+  #preto h1 {
+    font-size: 24px;
+  }
+
+  #jao {
+    font-size: 16px;
+  }
+
+  .educacao p,
+  .titulo-educacao {
+    font-size: 28px !important;
+  }
+
+  .titulo-redes {
+    font-size: 28px !important;
+  }
+
+  .form-container h2 {
+    font-size: 20px;
+  }
+}
